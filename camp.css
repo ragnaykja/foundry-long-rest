@@ -64,3 +64,14 @@ dialog.lr-camp{color-scheme:dark;box-sizing:border-box;width:min(994px,96vw);max
 .lr-rest-hud i{width:128px;height:4px;background:#55625e;border-radius:4px}
 .lr-rest-hud i::before{content:"";display:block;width:var(--elapsed);height:100%;border-radius:4px;background:#ffca81;transition:width 1s linear}
 .lr-rest-hud b{font:14px system-ui;font-variant-numeric:tabular-nums}
+.lr-widget{opacity:.2;transition:opacity .22s ease}
+.lr-widget:hover,.lr-widget.lr-moving{opacity:1}
+.lr-widget .lr-toggle{cursor:grab;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:space-between}
+.lr-widget.lr-moving .lr-toggle{cursor:grabbing}
+.lr-widget .lr-toggle::before{content:"⠿";color:#beab88}
+.lr-widget .lr-toggle i::after{content:"▴"}
+.lr-widget .lr-toggle[aria-expanded=false] i::after{content:"▾"}
+.lr-widget .lr-play label{display:flex;align-items:center;gap:3px}
+.lr-widget .lr-play input{width:58px;padding:3px;background:#0d1917;color:#ffe1a9;border:1px solid #53675c;border-radius:4px}
+.lr-widget .lr-play input:disabled{opacity:1}
+.lr-rest-hud i::before{transition-duration:.15s}

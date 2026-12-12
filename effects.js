@@ -5,8 +5,8 @@
   camp.hour=s=>(s.hour+8*camp.progress(s))%24;
   const {sin,cos,PI,max,min} = Math;
   const seeds = Array.from({length:400},(_,i)=>Array.from({length:5},(_,k)=>(1+sin(i*317+k*77)*4317%1)%1));
-  camp.paint = (ctx,state,t) => {
-    const {weather,power,fx,fire,id}=state;
+  camp.paint = (ctx,state,t,weights,realTime) => {
+    const {power,fx,fire,id}=state;
     const hour=camp.hour(state);
     const {x,y}=camp.maps[id];
     const rect=(color,opacity)=>{
@@ -23,10 +23,11 @@
     rect(hour<12?'#ffc9ac':'#ee8037',.21*max(0,1-Math.abs(sun)*2.8));
     const shade=.61*min(1,max(0,.27-sun))-(state.brightness||0);
     rect(shade<0?'#fff5cd':'#021339',min(.88,Math.abs(shade)));
-    if(weather==='rain'||weather==='storm')rect('#112036',power*.22);
-    if(weather==='storm'){
-      const phase=t%11;
-      rect('#dcefff',power*.29*(Math.exp(-phase*9)+.6*Math.exp(-Math.abs(phase-.34)*18)));
+    const rain=weights.rain+weights.storm;
+    if(rain)rect('#112036',power*.22*rain);
+    if(weights.storm){
+      const phase=realTime%11;
+      rect('#dcefff',weights.storm*power*.29*(Math.exp(-phase*9)+.6*Math.exp(-Math.abs(phase-.34)*18)));
     }
     if(fire){
       const f=.5+.24*sin(t*9)+.16*sin(t*17)+.1*cos(t*24);
@@ -64,30 +65,45 @@
         ctx.fillStyle=ash?'#ffd19d':fx==='petal'?'#ffcedb':'#df7729';
         ctx.globalAlpha=.78;ctx.beginPath();ctx.ellipse(0,0,ash?2:5,1.9,0,0,2*PI);ctx.fill();ctx.restore();
       }
-      if(i>=power*400||weather==='clear')continue;
-      if(weather==='fog'){
-        if(i<24)glow((a*2536+t*(7+11*c))%2536-500,b*1024,480,'#d7e4ea',power*.19);
-        continue;
+      if(i>=power*400)continue;
+      if(weights.fog&&i<24)glow((a*2536+t*(7+11*c))%2536-500,b*1024,480,'#d7e4ea',power*.19*weights.fog);
+      for(let kind=0;kind<2;kind++){
+        const snow=kind===1,alpha=snow?weights.snow:rain;
+        if(!alpha)continue;
+        const speed=(snow?50:730)*(1+c);
+        const py=(b*1100+t*speed)%1100-35;
+        const px=(a*1700+t*(snow?24:207)+18*sin(t+d*7))%1700-60;
+        ctx.globalAlpha=alpha*(.24+e*(snow?.63:.26));
+        ctx.strokeStyle=snow?'white':'#cfeaff';ctx.lineWidth=snow?1+c*2:1.5;
+        ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+(snow?1:6),py+(snow?3:21));ctx.stroke();
       }
-      const snow=weather==='snow',speed=(snow?50:730)*(1+c);
-      const py=(b*1100+t*speed)%1100-35;
-      const px=(a*1700+t*(snow?24:207)+18*sin(t+d*7))%1700-60;
-      ctx.globalAlpha=.24+e*(snow?.63:.26);
-      ctx.strokeStyle=snow?'white':'#cfeaff';ctx.lineWidth=snow?1+c*2:1.5;
-      ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+(snow?1:6),py+(snow?3:21));ctx.stroke();
     }
     ctx.restore();
   };
   camp.animate=(el,get,position)=>{
     const ctx=el.getContext('2d');
-    let raf,last=-100;
+    let raf,last=-100,phase=0,speed=1,previous,started;
+    const weights={rain:0,storm:0,fog:0,snow:0};
+    let from={...weights};
     function frame(ms){
       raf=requestAnimationFrame(frame);
       if(ms-last<32)return;
+      const dt=last<0?0:min(.1,(ms-last)/1000);
       last=ms;
       ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,el.width,el.height);
       if(position && !position(ctx))return;
-      camp.paint(ctx,get(),ms/1000);
+      const state=get();
+      if(previous!==state.weather){
+        from={...weights};
+        started=previous===undefined?ms-1600:ms;
+        previous=state.weather;
+      }
+      const u=min(1,(ms-started)/1600),mix=u*u*(3-2*u);
+      for(const key in weights)weights[key]=from[key]*(1-mix)+(key===previous?mix:0);
+      // Integrate speed so changing tempo never jumps ahead or rewinds a particle.
+      speed+=((state.resting?3:1)-speed)*(1-Math.exp(-dt*5));
+      phase+=dt*speed;
+      camp.paint(ctx,state,phase,weights,ms/1000);
     }
     raf=requestAnimationFrame(frame);
     return ()=>cancelAnimationFrame(raf);

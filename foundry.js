@@ -7,8 +7,22 @@
     const s=scene?.getFlag(id,'camp');
     if(!s||!Object.hasOwn(c.maps,s.id))return null;
     const state={...c.defaults(s.id),...s,minutes:0};
-    if(c.status(scene).active)state.hour=c.worldHour();
+    const r=c.status(scene);
+    if(r.active)state.hour=r.hour;
     return state;
+  }
+  const mapColor=key=>Number.parseInt(c.maps[key].color.slice(1),16);
+  async function upgradeBackground(scene){
+    if(!game.user.isActiveGM)return;
+    const key=scene.getFlag(id,'camp')?.id;
+    const level=scene.initialLevel;
+    if(!level||level.background?.src!==root+'maps/'+key+'.png')return;
+    const field=level.schema?.fields?.background?.fields?.color;
+    const initial=field?.getInitialValue?.(level.toObject());
+    const color=value=>typeof value==='string'?Number(value.replace('#','0x')):Number(value);
+    const current=level.background.color;
+    if(current!=null && (initial==null||color(current)!==color(initial)))return;
+    if(color(current)!==mapColor(key))await level.update({'background.color':mapColor(key)});
   }
   function config(s){
     const mode=CONST.FOG_EXPLORATION_MODES;
@@ -40,7 +54,7 @@
         const group=await folder();
         scene=await documentClass('Scene').create({
           name:c.title(s.id),folder:group.id,width:1536,height:1024,padding:0,
-          levels:[{name:t('name'),background:{src:root+'maps/'+s.id+'.png'}}],
+          levels:[{name:t('name'),background:{src:root+'maps/'+s.id+'.png',color:mapColor(s.id)}}],
           ...config(s),active:false,navigation:false
         });
         if(!scene)throw Error(t('failed'));
@@ -67,13 +81,14 @@
     stop();
     const scene=canvas.scene;
     if(!scene||!canvas.ready||!read(scene))return;
+    upgradeBackground(scene).catch(error=>console.warn('Long Rest',error));
     const board=document.getElementById('board')||canvas.app.canvas||canvas.app.view;
     const layer=document.createElement('canvas');
     layer.width=1536;layer.height=1024;
     layer.setAttribute('aria-hidden','true');
     layer.style.cssText='position:fixed;left:0;top:0;width:1536px;height:1024px;pointer-events:none;transform-origin:0 0;z-index:0;';
     board.after(layer);
-    const cancel=c.animate(layer,()=>read(scene),()=>{
+    const cancel=c.animate(layer,()=>({...read(scene),resting:c.status(scene).active}),()=>{
       if(!canvas.ready||canvas.scene!==scene||!read(scene))return false;
       const {x,y,width,height}=canvas.dimensions.sceneRect;
       const p=canvas.clientCoordinatesFromCanvas({x,y});
@@ -90,13 +105,13 @@
       const r=c.status(scene);
       hud.hidden=!r.active;
       if(!r.active)return;
-      const hour=c.worldHour();
+      const hour=r.hour;
       hud.querySelector('span').textContent=(hour>=6&&hour<18?'☀ ':'☾ ')+t('name');
-      hud.querySelector('b').textContent=c.format(hour);
+      hud.querySelector('b').textContent=c.format(hour)+' · '+r.remaining+' '+t('seconds');
       hud.style.setProperty('--elapsed',r.progress*100+'%');
     };
     showTime();
-    const clock=setInterval(showTime,500);
+    const clock=setInterval(showTime,150);
     const dispose=game.user.isGM?c.widget({read:()=>read(scene),status:()=>c.status(scene),edit:open,
       change:(k,v)=>scene.update({[flag+'.'+k]:v}),start:m=>c.start(scene,m),stop:()=>c.stop(scene)}):null;
     stop=()=>{clearInterval(clock);hud.remove();cancel();dispose?.();layer.remove();stop=()=>{}};

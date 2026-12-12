@@ -17,7 +17,7 @@
     moved:['Szene gewechselt. Bitte erneut öffnen.','Scene changed. Please reopen.'],
     failed:['Szene konnte nicht angelegt werden.','Unable to create scene.'],
     world:['Weltzeit','World time'],start:['Rast starten · +8 Std.','Start rest · +8 hours'],stop:['Anhalten','Stop'],
-    minutes:['Min.','min'],ready:['Aktiviere die Szene, um die Rast zu starten.','Activate the scene to start the rest.'],
+    seconds:['Sek.','sec'],drag:['Ziehen zum Verschieben','Drag to move'],ready:['Aktiviere die Szene, um die Rast zu starten.','Activate the scene to start the rest.'],
     gm:['Die aktive Spielleitung steuert die Weltzeit.','The active GM controls world time.'],
     busy:['Eine Rast läuft bereits.','A rest is in progress.'],finished:['Rast beendet','Rest complete'],
     interrupted:['Rast angehalten. Weltzeit prüfen.','Rest stopped. Check world time.'],
