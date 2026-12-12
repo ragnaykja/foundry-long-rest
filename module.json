@@ -1,0 +1,33 @@
+{
+  "id": "lange-rast",
+  "title": "Long Rest · Lange Rast",
+  "description": "20 campsites, weather, lighting and an eight-hour world clock. Deutsch / English.",
+  "version": "1.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "ragnaykja",
+      "url": "https://github.com/ragnaykja"
+    }
+  ],
+  "scripts": [
+    "maps.js",
+    "effects.js",
+    "fragen.js",
+    "language.js",
+    "panel.js",
+    "widget.js",
+    "rest.js",
+    "foundry.js"
+  ],
+  "styles": [
+    "camp.css"
+  ],
+  "url": "https://github.com/ragnaykja/foundry-long-rest",
+  "manifest": "https://github.com/ragnaykja/foundry-long-rest/releases/latest/download/module.json",
+  "download": "https://github.com/ragnaykja/foundry-long-rest/releases/download/v1.1.0/lange-rast.zip"
+}

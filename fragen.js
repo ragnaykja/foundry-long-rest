@@ -1,0 +1,22 @@
+window.LangeRast.fragen={
+  Wald:"Auf der Brücke blinken die Glühwürmchen in einem vertrauten Rhythmus. Wer erkennt das Signal und von wem hat er es gelernt?",
+  Pass:"Ein Paar Fußspuren endet mitten im Schnee. Wen aus deiner Vergangenheit würdest du jetzt am liebsten am Feuer sitzen sehen?",
+  Oase:"Im Wasser siehst du für einen Moment den Ort, den du Zuhause nennst. Was hat sich dort verändert?",
+  Ruine:"Auf einem losen Mosaikstein hat jemand zwei Namen eingeritzt. Wessen Namen würdest du neben deinen setzen?",
+  Bucht:"Ein leeres Boot treibt ans Ufer. Es könnte dich morgen überallhin bringen. Wohin würdest du fahren und wen würdest du mitnehmen?",
+  Moor:"Aus dem Nebel ruft jemand deinen alten Spitznamen. Wer in der Gruppe darf erfahren, wie du zu ihm gekommen bist?",
+  Pilzgrotte:"Die Pilze leuchten heller, wenn jemand singt. Welches Lied fällt dir ein, obwohl du es seit Jahren nicht mehr gehört hast?",
+  Heide:"Im Steinkreis hallt jedes Versprechen einmal nach. Was würdest du hier nur flüsternd sagen?",
+  Schlucht:"Der Wind wirbelt Staub aus einer alten Tasche. Welches kleine Erinnerungsstück hast du ganz unten darin versteckt?",
+  Bambus:"Am Tor hängen schmale Zettel mit Wünschen. Was schreibst du auf den letzten leeren Streifen?",
+  Eisgrotte:"Im Eis ist ein einzelner Handschuh eingefroren. Was hast du auf Reisen verloren und nie ganz vergessen?",
+  Weinberg:"Zwischen den Reben findet ihr eine versiegelte Flasche. Für welchen gemeinsamen Erfolg habt ihr euch noch keinen Trinkspruch gegönnt?",
+  Lavafeld:"In der Hitze könntest du einen Brief für immer verbrennen. Welcher wäre es und warum trägst du ihn noch bei dir?",
+  Wasserfall:"Hinter dem Rauschen kann nur eine Person dich hören. Wen bittest du zu dir und was vertraust du ihr an?",
+  Sternwarte:"Eine Sternschnuppe zieht über die Terrasse. Welchen Wunsch würdest du für jemand anderen aus der Gruppe frei haben wollen?",
+  Kirschhain:"Eine Blüte landet in deinem Becher. An welches Fest aus deiner Kindheit erinnert dich ihr Duft?",
+  Handelsweg:"Morgen fährt ein Wagen in deine Heimat. Wem gibst du eine Nachricht mit und wie lautet ihr erster Satz?",
+  Mangrove:"Unter den Planken klopft es dreimal. Wer steht zuerst auf, und wem vertraut die Person die Wache am Feuer an?",
+  Friedhof:"Ein verwitterter Grabstein trägt nur noch einen Beruf. Wofür möchtest du einmal in Erinnerung bleiben?",
+  Bibliothek:"Zwischen zwei Seiten liegt ein Porträt. Wer sieht dir darauf zum Verwechseln ähnlich und was wissen die anderen noch nicht über euch?"
+};
